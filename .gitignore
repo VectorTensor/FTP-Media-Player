@@ -4,3 +4,4 @@
 build/
 .zed/**
 .env
+.cache/**
