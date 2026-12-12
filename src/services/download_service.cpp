@@ -24,7 +24,8 @@ std::string toStringState(torrent_state t_state) {
 
     char const* url = request->url().c_str();
     char const* download_path = request->download_path().c_str();
-    lt::torrent_handle h = start_torrent_download(session_, url, download_path);
+    char const* download_type = request->download_type().c_str();
+    lt::torrent_handle h = start_torrent_download(session_, url, download_path, download_type);
 
     std::string id = InfoHashToString(h.info_hashes());
 
