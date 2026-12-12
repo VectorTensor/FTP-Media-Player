@@ -6,10 +6,10 @@
 
 lt::torrent_handle start_torrent_download(lt::session& session, const std::string& url, const std::string& download_path, const std::string& download_type) {
     lt::add_torrent_params atp = lt::parse_magnet_uri(url);
-    const std::string base_name = config::get_env_or("CFG_ANIME_PATH", "/tmp/data/anime");
-    const std::string manga_name = config::get_env_or("CFG_MANGA_PATH", "/tmp/data/manga");
-    const std::string comic_name = config::get_env_or("CFG_COMIC_PATH", "/tmp/data/comic");
-    const std::string ln_name = config::get_env_or("CFG_LN_PATH", "/tmp/data/light novel");
+    const std::string base_name = config::get_env_or("CFG_ANIME_PATH", "/tmp/data/anime/");
+    const std::string manga_name = config::get_env_or("CFG_MANGA_PATH", "/tmp/data/manga/");
+    const std::string comic_name = config::get_env_or("CFG_COMIC_PATH", "/tmp/data/comic/");
+    const std::string ln_name = config::get_env_or("CFG_LN_PATH", "/tmp/data/light novel/");
 
     const bool is_blank = std::all_of(download_path.begin(), download_path.end(),
     [](unsigned char c) { return std::isspace(c); });
